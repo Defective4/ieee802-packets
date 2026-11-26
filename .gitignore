@@ -1,0 +1,6 @@
+/target/
+/dev
+/.settings
+/.classpath
+/.project
+Main.java
