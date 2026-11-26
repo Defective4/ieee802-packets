@@ -10,18 +10,30 @@ public record HTCapabilities(Info info, AMPDU ampdu, RxSchemeSet rxSchemeSet, Ex
 
     public static final int LENGTH = 26;
 
-    public record AntennaSelection(byte flags) {
-        public static final AntennaSelection DEFAULT = new AntennaSelection((byte) 0);
+    public record AntennaSelection(int... flags) {
+        public static final AntennaSelection DEFAULT = new AntennaSelection();
+
+        public byte asByte() {
+            return combineToByte(flags);
+        }
     }
 
-    public record TransitBeamForming(int flags) {
-        public static final TransitBeamForming DEFAULT = new TransitBeamForming(0);
+    public record TransitBeamForming(int... flags) {
+        public static final TransitBeamForming DEFAULT = new TransitBeamForming();
+
+        public int asInt() {
+            return combineToInt(flags);
+        }
     }
 
-    public record ExtendedCapabilities(short flags) {
+    public record ExtendedCapabilities(int... flags) {
         public static final int PCO_SUPPORT = bv(0);
         public static final int HIGH_THROUGHPUT = bv(10);
         public static final int REVERSE_DIRECTION_RESPONDER = bv(11);
+
+        public short asShort() {
+            return combineToShort(flags);
+        }
     }
 
     public record RxSchemeSet(short mask1, long mask2) {
@@ -78,9 +90,9 @@ public record HTCapabilities(Info info, AMPDU ampdu, RxSchemeSet rxSchemeSet, Ex
         for (int i = 0; i < 6; i++) {
             buffer.put((byte) 0);
         }
-        buffer.putShort(extendedCapabilities.flags);
-        buffer.putInt(transitBeamForming.flags);
-        buffer.put(antennaSelection.flags);
+        buffer.putShort(extendedCapabilities.asShort());
+        buffer.putInt(transitBeamForming.asInt());
+        buffer.put(antennaSelection.asByte());
         return buffer.array();
     }
 }

@@ -8,18 +8,25 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
 
+import io.github.defective4.ieee802.util.BitUtils;
+
 public class WirelessManagementPacket {
-    public static short APSD_CAP = (short) bv(11);
-    public static short ESS_CAP = (short) bv(0);
-    public static short IBSS_CAP = (short) bv(1);
-    public static short PRIVACY_CAP = (short) bv(4);
 
-    public static short QoS_CAP = (short) bv(9);
+    public record Capabilities(int... flags) {
+        public static int APSD_CAP = bv(11);
+        public static int ESS_CAP = bv(0);
+        public static int IBSS_CAP = bv(1);
+        public static int PRIVACY_CAP = bv(4);
+        public static int QoS_CAP = bv(9);
+        public static int RADIO_MSMT_CAP = bv(12);
+        public static int SHORT_PREAMBLE_CAP = bv(5);
+        public static int SHORT_SLOT_TIME_CAP = bv(10);
+        public static int SPECTRUM_MGMT_CAP = bv(8);
 
-    public static short RADIO_MSMT_CAP = (short) bv(12);
-    public static short SHORT_PREAMBLE_CAP = (short) bv(5);
-    public static short SHORT_SLOT_TIME_CAP = (short) bv(10);
-    public static short SPECTRUM_MGMT_CAP = (short) bv(8);
+        public short asShort() {
+            return BitUtils.combineToShort(flags);
+        }
+    }
 
     private final short capabilities;
     private final MACHeader header;
@@ -27,12 +34,12 @@ public class WirelessManagementPacket {
     private final short interval;
     private final long timestamp;
 
-    public WirelessManagementPacket(MACHeader header, long timestamp, int interval, int capabilities,
+    public WirelessManagementPacket(MACHeader header, long timestamp, int interval, Capabilities capabilities,
             Map<Byte, byte[]> informationElements) {
         this.header = Objects.requireNonNull(header);
         this.timestamp = timestamp;
         this.interval = (short) interval;
-        this.capabilities = (short) capabilities;
+        this.capabilities = capabilities.asShort();
         this.informationElements = Map.copyOf(informationElements);
     }
 
