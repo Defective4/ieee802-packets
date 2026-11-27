@@ -11,6 +11,7 @@ public class TaggedParameters {
     public static final byte EXTENDED_SUPPORTED_RATES = 50;
     public static final byte HT_CAPABILITIES = 45;
     public static final byte HT_INFO = 61;
+    public static final byte RSN_INFO = 48;
     public static final byte SSID = 0;
     public static final byte SUPPORTED_RATES = 1;
     public static final byte TRAFFIC_INDICATION_MAP = 5;

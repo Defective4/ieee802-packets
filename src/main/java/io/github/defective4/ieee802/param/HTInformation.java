@@ -3,6 +3,7 @@ package io.github.defective4.ieee802.param;
 import static io.github.defective4.ieee802.util.BitUtils.*;
 
 import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
 import io.github.defective4.ieee802.util.BitUtils;
 
@@ -43,7 +44,7 @@ public record HTInformation(int primaryChannel, PrimaryInformationSubset subset1
     }
 
     public byte[] asData() {
-        ByteBuffer buffer = ByteBuffer.allocate(LENGTH + 1);
+        ByteBuffer buffer = ByteBuffer.allocate(LENGTH + 1).order(ByteOrder.LITTLE_ENDIAN);
         buffer.put((byte) LENGTH);
         buffer.put((byte) primaryChannel);
         buffer.put(subset1.asByte());
