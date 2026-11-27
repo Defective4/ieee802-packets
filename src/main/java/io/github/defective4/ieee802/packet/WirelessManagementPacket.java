@@ -7,12 +7,14 @@ import java.nio.ByteOrder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
 
 import io.github.defective4.ieee802.param.TaggedParameter;
+import io.github.defective4.ieee802.param.TaggedParameters;
 import io.github.defective4.ieee802.util.BitUtils;
 
 public class WirelessManagementPacket {
@@ -66,8 +68,21 @@ public class WirelessManagementPacket {
         buffer.putLong(timestamp);
         buffer.putShort(interval);
         buffer.putShort(capabilities);
-        informationElements.entrySet().stream().sorted((a, b) -> a.getKey() - b.getKey()).forEach(e -> {
+        informationElements.entrySet().stream().sorted((a, b) -> {
+            int a1 = a.getKey();
+            if (a1 < 0) {
+                a1 += 127;
+            }
+            int b1 = b.getKey();
+            if (b1 < 0) {
+                b1 += 127;
+            }
+            return a1 - b1;
+        }).forEach(e -> {
             e.getValue().forEach(data -> {
+                if (e.getKey() == TaggedParameters.VENDOR_SPECIFIC_DATA) {
+                    System.out.println(HexFormat.ofDelimiter(" ").formatHex(data));
+                }
                 buffer.put(e.getKey());
                 buffer.put((byte) data.length);
                 buffer.put(data);

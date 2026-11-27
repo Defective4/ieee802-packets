@@ -13,6 +13,7 @@ public class TaggedParameters {
     public static final byte SSID = 0;
     public static final byte SUPPORTED_RATES = 1;
     public static final byte TRAFFIC_INDICATION_MAP = 5;
+    public static final byte VENDOR_SPECIFIC_DATA = (byte) 0xdd;
 
     private TaggedParameters() {
     }
