@@ -44,8 +44,7 @@ public record HTInformation(int primaryChannel, PrimaryInformationSubset subset1
     }
 
     public byte[] asData() {
-        ByteBuffer buffer = ByteBuffer.allocate(LENGTH + 1).order(ByteOrder.LITTLE_ENDIAN);
-        buffer.put((byte) LENGTH);
+        ByteBuffer buffer = ByteBuffer.allocate(LENGTH).order(ByteOrder.LITTLE_ENDIAN);
         buffer.put((byte) primaryChannel);
         buffer.put(subset1.asByte());
         buffer.putShort(subset2.asShort());

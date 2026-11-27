@@ -57,7 +57,7 @@ public class WirelessManagementPacket {
         int size = hdData.length + 12;
         for (Entry<Byte, List<byte[]>> entry : informationElements.entrySet()) {
             for (byte[] data : entry.getValue()) {
-                size += data.length + 1;
+                size += data.length + 2;
             }
         }
 
@@ -69,6 +69,7 @@ public class WirelessManagementPacket {
         informationElements.entrySet().stream().sorted((a, b) -> a.getKey() - b.getKey()).forEach(e -> {
             e.getValue().forEach(data -> {
                 buffer.put(e.getKey());
+                buffer.put((byte) data.length);
                 buffer.put(data);
             });
         });

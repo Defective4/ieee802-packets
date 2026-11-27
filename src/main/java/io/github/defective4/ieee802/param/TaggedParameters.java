@@ -2,8 +2,6 @@ package io.github.defective4.ieee802.param;
 
 import static io.github.defective4.ieee802.util.BitUtils.*;
 
-import java.nio.charset.StandardCharsets;
-
 public class TaggedParameters {
 
     public static final byte DSSS_PARAM_SET = 3;
@@ -26,25 +24,10 @@ public class TaggedParameters {
     }
 
     public static byte[] createParameterSet(int channel) {
-        return new byte[] { 1, (byte) channel };
-    }
-
-    public static byte[] createPrefixedString(String str) {
-        byte[] data = str.getBytes(StandardCharsets.UTF_8);
-        byte[] prefixed = new byte[data.length + 1];
-        System.arraycopy(data, 0, prefixed, 1, data.length);
-        prefixed[0] = (byte) data.length;
-        return prefixed;
-    }
-
-    public static byte[] createSupportedDataRates(byte... rates) {
-        byte[] array = new byte[rates.length + 1];
-        System.arraycopy(rates, 0, array, 1, rates.length);
-        array[0] = (byte) rates.length;
-        return array;
+        return new byte[] { (byte) channel };
     }
 
     public static byte[] createTIM() {
-        return new byte[] { 4, 0, 1, 0, 0 };
+        return new byte[] { 0, 1, 0, 0 };
     }
 }

@@ -49,8 +49,7 @@ public record RSNInformation(int rsnVersion, CipherSuite groupCipherSuite, Ciphe
 
     public byte[] asData() {
         int len = BASE_LENGTH + pairwiseCipherSuites.length * 4 + keyManagementSuites.length * 4;
-        ByteBuffer buffer = ByteBuffer.allocate(len + 1).order(ByteOrder.LITTLE_ENDIAN);
-        buffer.put((byte) len);
+        ByteBuffer buffer = ByteBuffer.allocate(len).order(ByteOrder.LITTLE_ENDIAN);
         buffer.putShort((short) 1);
         buffer.put(groupCipherSuite.oui);
         buffer.put(groupCipherSuite.type);

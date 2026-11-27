@@ -10,7 +10,7 @@ public record ERP(int... flags) {
     public static final int NON_ERP_PRESENT = bv(0);
 
     public byte[] getData() {
-        return new byte[] { 1, BitUtils.combineToByte(flags) };
+        return new byte[] { BitUtils.combineToByte(flags) };
     }
 
 }

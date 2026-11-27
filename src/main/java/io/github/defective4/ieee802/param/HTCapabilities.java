@@ -81,8 +81,7 @@ public record HTCapabilities(Info info, AMPDU ampdu, RxSchemeSet rxSchemeSet, Ex
     }
 
     public byte[] asData() {
-        ByteBuffer buffer = ByteBuffer.allocate(LENGTH + 1).order(ByteOrder.LITTLE_ENDIAN);
-        buffer.put((byte) LENGTH);
+        ByteBuffer buffer = ByteBuffer.allocate(LENGTH).order(ByteOrder.LITTLE_ENDIAN);
         buffer.putShort(info.flags);
         buffer.put(ampdu.flags);
         buffer.putLong(rxSchemeSet.mask2);
